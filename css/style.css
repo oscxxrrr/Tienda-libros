@@ -170,30 +170,29 @@ nav {
     max-width: 393px;
     margin-inline: auto;
     z-index: var(--z-sticky);
+    /* Coloca los elementos de la barra inferior en fila horizontal */
+    display: flex;
+    /* Distribuye los enlaces/ítems horizontalmente con espacio entre ellos */
+    justify-content: space-around;
+    /* Centra los elementos en el eje vertical */
+    align-items: center;
+  }
+
+  ul {
+    /* Quita los puntos de lista si los enlaces van en <ul><li> */
+    list-style: none;
+    /* Quita márgenes y rellenos por defecto de la lista */
+    margin: 0;
+    padding: 0;
+    /* Pone los <li> en horizontal */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
   }
 
   a {
     font-size: var(--text-sm);
-
-    /* Enlaces que no corresponden a la vista actual */
-    &:not([aria-current="page"]) {
-      color: var(--text-muted);
-    }
-
-    /* Enlace de la vista activa */
-    &[aria-current="page"] {
-      color: var(--brand);
-      font-weight: 700;
-    }
-
-    &:hover {
-      color: var(--text-main);
-    }
-
-    /* Contorno visible al navegar con teclado */
-    &:focus-visible {
-      outline: 2px solid var(--brand);
-    }
   }
 }
 
@@ -227,6 +226,9 @@ button[aria-label] {
 
 .card button,
 .btn-primary {
+  /* Sitúa el botón por encima del área clicable extendida de la tarjeta */
+  position: relative;
+  z-index: 2;
   display: inline-block;
   min-height: 44px;
   padding: 0.625rem 1.25rem;
@@ -246,7 +248,7 @@ button[aria-label] {
    ========================================================================== */
 
 .card {
-  /* Referencia para el badge posicionado en absoluto */
+  /* Referencia para el badge posicionado en absoluto y el enlace extendido */
   position: relative;
   width: 100%;
   padding: 1rem;
@@ -254,12 +256,7 @@ button[aria-label] {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  overflow: hidden;
   box-shadow: var(--shadow-sm);
-
-  &:hover {
-    box-shadow: var(--shadow-md);
-  }
 
   .badge {
     /* Coloca el badge sobre la esquina superior izquierda de la tarjeta */
@@ -271,6 +268,20 @@ button[aria-label] {
 
   .card-title {
     color: var(--text-main);
+
+    a {
+      /* Quita el subrayado por defecto del enlace del título */
+      text-decoration: none;
+      color: inherit;
+
+      &::after {
+        /* Extiende el área clicable del enlace a toda la tarjeta */
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+    }
   }
 
   .card-author {
@@ -282,6 +293,11 @@ button[aria-label] {
     font-weight: 700;
     color: var(--brand);
   }
+}
+
+article.card:hover {
+  box-shadow: 0 14px 18px -4px rgb(0 0 0 / 0.45);
+  z-index: 1;
 }
 
 /* Primera tarjeta inmediatamente posterior a un h2 */
