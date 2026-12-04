@@ -1,223 +1,524 @@
-:root {
-    /* Variables tipográficas y escala */
-    --font-body: 'Inter', system-ui, sans-serif;
-    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-
-    --text-xs:   0.75rem;   /* Caption (12 px) */
-    --text-sm:   0.875rem;  /* Body Small (14 px) */
-    --text-base: 1rem;      /* Body (16 px) */
-    --text-lg:   1.125rem;  /* H3 (18 px) */
-    --text-xl:   1.25rem;   /* H2 (20 px) */
-    --text-2xl:  1.5rem;    /* H1 (24 px) */
-    --text-3xl:  1.875rem;  /* Display (30 px) */
-
-    /* Escalas cromáticas y variables semánticas */
-    --color-primary-50: #eff6ff;
-    --color-primary-100: #dbeafe;
-    --color-primary-200: #bfdbfe;
-    --color-primary-300: #93c5fd;
-    --color-primary-400: #60a5fa;
-    --color-primary-500: #3b82f6;
-    --color-primary-600: #2563eb;
-    --color-primary-700: #1d4ed8;
-    --color-primary-800: #1e40af;
-    --color-primary-900: #1e3a8a;
-
-    --color-neutral-50: #ffffff;
-    --color-neutral-100: #f3f4f6;
-    --color-neutral-200: #e5e7eb;
-    --color-neutral-300: #d1d5db;
-    --color-neutral-400: #9ca3af;
-    --color-neutral-500: #6b7280;
-    --color-neutral-600: #4b5563;
-    --color-neutral-700: #374151;
-    --color-neutral-800: #1f2937;
-    --color-neutral-900: #111827;
-
-    --bg-page: var(--color-neutral-200);
-    --bg-card: var(--color-neutral-50);
-    --text-main: var(--color-neutral-900);
-    --text-muted: var(--color-neutral-500);
-
-    --color-accent-oklch: oklch(0.65 0.2 45);
+*,
+*::before,
+*::after {
+  /* Incluye padding y border dentro del width y height calculados */
+  box-sizing: border-box;
 }
 
-/* Estilo base del body y altura móvil */
+:root {
+  /* Fuente principal para textos y párrafos */
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Fuente secundaria para encabezados y elementos destacados */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Tamaño de texto en rem equivalente a 12 px */
+  --text-xs:   0.75rem;
+  /* Tamaño de texto en rem equivalente a 14 px */
+  --text-sm:   0.875rem;
+  /* Tamaño de texto base en rem equivalente a 16 px */
+  --text-base: 1rem;
+  /* Tamaño de texto en rem equivalente a 18 px */
+  --text-lg:   1.125rem;
+  /* Tamaño de texto en rem equivalente a 20 px */
+  --text-xl:   1.25rem;
+  /* Tamaño de texto en rem equivalente a 24 px */
+  --text-2xl:  1.5rem;
+  /* Tamaño de texto en rem equivalente a 30 px */
+  --text-3xl:  1.875rem;
+
+  /* Tonos claros a oscuros de la paleta primaria */
+  --color-primary-50:  #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  /* Tonos claros a oscuros de la paleta neutra */
+  --color-neutral-50:  #ffffff;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-400: #9ca3af;
+  --color-neutral-500: #6b7280;
+  --color-neutral-600: #4b5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #111827;
+
+  /* Color de fondo general de la página */
+  --bg-page:       var(--color-neutral-100);
+  /* Color de superficie para tarjetas, barras y paneles */
+  --bg-surface:    var(--color-neutral-50);
+  /* Color de borde sutil para contenedores y divisores */
+  --border-subtle: var(--color-neutral-200);
+  /* Color principal del texto */
+  --text-main:     var(--color-neutral-900);
+  /* Color secundario o apagado del texto */
+  --text-muted:    var(--color-neutral-500);
+  /* Color principal de marca */
+  --brand:         var(--color-primary-600);
+  /* Color de marca para estados hover */
+  --brand-hover:   var(--color-primary-700);
+
+  /* Color de acento definido en el espacio oklch() */
+  --color-accent-oklch: oklch(0.65 0.2 45);
+
+  /* Radio de esquina mediano */
+  --radius-md: 8px;
+  /* Radio de esquina grande */
+  --radius-lg: 12px;
+  /* Sombra ligera para elevación baja */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  /* Sombra media para elevación intermedia o hover */
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  /* Sombra pronunciada para capas flotantes */
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Valor de z-index para elementos fijos o pegajosos */
+  --z-sticky:    20;
+  /* Valor de z-index reservado para superposiciones */
+  --z-overlay:   40;
+  /* Valor de z-index reservado para modales */
+  --z-modal:     50;
+  /* Color de fondo semitransparente tras capas modales o menús */
+  --bg-backdrop: rgb(15 23 42 / 0.55);
+}
+
 body {
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    line-height: 1.5;
-    color: var(--text-main);
-    background-color: var(--bg-page);
-    margin: 0;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
+  /* Permite que el cuerpo ocupe el ancho disponible hasta su máximo */
+  width: 100%;
+  /* Limita el ancho máximo al marco móvil de 393 px */
+  max-width: 393px;
+  /* Centra horizontalmente la caja en pantallas más anchas */
+  margin-inline: auto;
+  /* Aplica 16 px de relleno horizontal a izquierda y derecha */
+  padding-inline: 1rem;
+  /* Asigna la fuente base del cuerpo */
+  font-family: var(--font-body);
+  /* Asigna el tamaño base de fuente en rem */
+  font-size: var(--text-base);
+  /* Define la altura de línea proporcional sin unidad */
+  line-height: 1.5;
+  /* Aplica el color principal del texto */
+  color: var(--text-main);
+  /* Aplica el color de fondo de la página */
+  background-color: var(--bg-page);
+  /* Establece una altura mínima igual al alto dinámico del viewport */
+  min-height: 100dvh;
 }
 
 main {
-    flex: 1;
-    padding: 1rem;
+  /* Añade relleno inferior para que la barra fija no tape el contenido final */
+  padding-block-end: 5rem;
 }
 
-/* Tipografía de titulares */
-h1, h2, h3 {
-    font-family: var(--font-display);
-}
-
-h1 {
-    font-size: var(--text-2xl);
-}
-
-h2 {
-    font-size: var(--text-xl);
-}
-
+h1,
+h2,
 h3 {
-    font-size: var(--text-lg);
+  /* Aplica la fuente display a los encabezados */
+  font-family: var(--font-display);
+  /* Reduce la altura de línea en encabezados */
+  line-height: 1.2;
+  /* Junta ligeramente las letras de los encabezados */
+  letter-spacing: -0.02em;
 }
 
-/* Longitud de lectura ergonómica */
-p {
-    max-width: 65ch;
-}
+/* Tamaño de fuente de h1 */
+h1 { font-size: var(--text-2xl); }
+/* Tamaño de fuente de h2 */
+h2 { font-size: var(--text-xl); }
+/* Tamaño de fuente de h3 */
+h3 { font-size: var(--text-lg); }
 
-header {
-    padding: 1rem;
+section > h2::after {
+  /* Crea el pseudoelemento decorativo tras el h2 */
+  content: "";
+  /* Coloca la línea en bloque debajo del texto del h2 */
+  display: block;
+  /* Define el ancho de la línea decorativa */
+  width: 2.5rem;
+  /* Define el grosor vertical de la línea */
+  height: 3px;
+  /* Separa la línea por debajo del título */
+  margin-block-start: 0.35rem;
+  /* Pinta la línea con el color de marca */
+  background-color: var(--brand);
+  /* Redondea los extremos de la línea como píldora */
+  border-radius: 9999px;
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
+  /* Da a los enlaces el color de marca */
+  color: var(--brand);
 }
 
-img {
-    width: 250px;
-    height: 280px;
-    display: block;
-    margin: 0 auto;
-    object-fit: cover;
+img,
+picture,
+svg {
+  /* Evita que las imágenes o SVGs superen el ancho de su contenedor */
+  max-width: 100%;
+  /* Mantiene la proporción natural al escalar */
+  height: auto;
+  /* Evita el espacio inferior propio de los elementos inline */
+  display: block;
 }
 
-/* Navegación con anidamiento nativo */
+header {
+  /* Mantiene la cabecera fija al hacer scroll tras alcanzar el borde */
+  position: sticky;
+  /* Fija la cabecera en el borde superior */
+  inset-block-start: 0;
+  /* Coloca la cabecera por encima del contenido normal */
+  z-index: var(--z-sticky);
+  /* Aplica relleno interior en todos los lados */
+  padding: 1rem;
+  /* Pinta el fondo de la cabecera */
+  background-color: var(--bg-surface);
+  /* Añade un borde inferior sutil */
+  border-block-end: 1px solid var(--border-subtle);
+}
+
 nav {
-    background-color: var(--color-neutral-100);
-    margin-top: 20px;
+  /* Pinta el fondo de la barra de navegación */
+  background-color: var(--bg-surface);
 
-    ul {
-        list-style: none;
-        display: flex;
-        justify-content: center;
-        gap: 2rem;
-        padding: 1rem 0;
-        margin: 0;
+  &[aria-label="Secciones de la app"] {
+    /* Fija la barra de navegación en la pantalla */
+    position: fixed;
+    /* La pega al borde inferior */
+    inset-block-end: 0;
+    /* Extiende los bordes horizontales al viewport */
+    inset-inline: 0;
+    /* Limita el ancho al marco móvil de 393 px */
+    max-width: 393px;
+    /* Centra la barra horizontalmente */
+    margin-inline: auto;
+    /* La sitúa por encima del contenido normal */
+    z-index: var(--z-sticky);
+  }
+
+  a {
+    /* Asigna tamaño pequeño en rem a los enlaces de navegación */
+    font-size: var(--text-sm);
+
+    &:not([aria-current="page"]) {
+      /* Colorea en gris los enlaces que no son la página actual */
+      color: var(--text-muted);
     }
 
-    a {
-        color: var(--text-muted);
-
-        &[aria-current="page"] {
-            color: var(--text-main);
-            font-weight: bold;
-        }
-
-        &:hover,
-        &:focus-visible {
-            color: var(--text-main);
-            font-weight: bold;
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--color-primary-600);
-            outline-offset: 2px;
-        }
+    &[aria-current="page"] {
+      /* Resalta con color de marca el enlace de la página actual */
+      color: var(--brand);
+      /* Pone en negrita el enlace activo */
+      font-weight: 700;
     }
+
+    &:hover {
+      /* Cambia el color del enlace al pasar el cursor */
+      color: var(--text-main);
+    }
+
+    &:focus-visible {
+      /* Muestra un contorno visible al enfocar con teclado */
+      outline: 2px solid var(--brand);
+      /* Separa el contorno del borde del enlace */
+      outline-offset: 2px;
+    }
+  }
 }
 
-/* Tarjetas con anidamiento nativo */
-article.card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--color-neutral-300);
-    border-radius: 6px;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    color: var(--text-main);
-
-    h3 {
-        margin: 0.5rem 0;
-
-        a {
-            color: var(--text-main);
-
-            &:hover {
-                color: var(--color-primary-600);
-            }
-        }
-    }
-
-    p {
-        margin: 0.25rem 0;
-        color: var(--text-muted);
-
-        &:last-of-type {
-            font-weight: bold;
-            color: var(--text-main);
-        }
-    }
-
-    button {
-        background-color: var(--color-primary-600);
-        color: var(--bg-card);
-        border: none;
-        padding: 0.5rem 1rem;
-        border-radius: 4px;
-        cursor: pointer;
-        margin-bottom: 20px;
-
-        &:hover {
-            background-color: var(--color-primary-700);
-        }
-    }
-}
-
-/* Reglas de la práctica */
-h2 + .card {
-    border-color: var(--color-primary-600);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.badge:empty {
-    display: none;
-}
-
-article:has(.badge:not(:empty)) {
-    position: relative;
-    border: 2px solid var(--color-accent-oklch);
+.icon {
+  /* Permite dar dimensiones manteniendo el flujo en línea */
+  display: inline-block;
+  /* Define el ancho del icono */
+  width: 1.25rem;
+  /* Define el alto del icono */
+  height: 1.25rem;
+  /* Alinea verticalmente el icono con el texto adyacente */
+  vertical-align: middle;
 }
 
 button[aria-label] {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    font-size: var(--text-lg);
+  /* Quita el fondo por defecto del botón */
+  background: transparent;
+  /* Quita el borde por defecto del botón */
+  border: 0;
+  /* Aplica el color principal al icono o texto del botón */
+  color: var(--text-main);
+  /* Asegura un ancho táctil mínimo de 44 px */
+  min-width: 44px;
+  /* Asegura un alto táctil mínimo de 44 px */
+  min-height: 44px;
+  /* Añade relleno interior alrededor del icono */
+  padding: 0.5rem;
+  /* Redondea las esquinas del botón */
+  border-radius: var(--radius-md);
+  /* Muestra el puntero de mano al pasar por encima */
+  cursor: pointer;
+
+  &:hover {
+    /* Cambia el color al pasar el cursor */
+    color: var(--brand);
+  }
+
+  &:focus-visible {
+    /* Muestra un contorno al enfocar con teclado */
+    outline: 2px solid var(--brand);
+    /* Separa el contorno del botón */
+    outline-offset: 2px;
+  }
 }
 
-#resumen {
-    width: 300px;
-    margin: 0 auto;
-    text-align: center;
+.card button,
+.btn-primary {
+  /* Permite aplicar padding y dimensiones en línea */
+  display: inline-block;
+  /* Asegura una altura mínima táctil de 44 px */
+  min-height: 44px;
+  /* Aplica relleno vertical y horizontal al botón */
+  padding: 0.625rem 1.25rem;
+  /* Pinta el fondo con el color de marca */
+  background-color: var(--brand);
+  /* Aplica texto claro sobre el fondo de marca */
+  color: var(--bg-surface);
+  /* Elimina el borde por defecto */
+  border: 0;
+  /* Redondea las esquinas del botón */
+  border-radius: var(--radius-md);
+  /* Muestra el puntero de mano */
+  cursor: pointer;
 
-    p {
-        font-size: var(--text-lg);
-        margin: 10px 0 20px;
+  &:hover {
+    /* Oscurece el fondo al pasar el cursor */
+    background-color: var(--brand-hover);
+  }
+}
 
-        span {
-            font-weight: bold;
-            margin: 30px;
-        }
-    }
+.card {
+  /* Sirve de referencia para hijos posicionados en absolute */
+  position: relative;
+  /* Ocupa todo el ancho disponible del contenedor */
+  width: 100%;
+  /* Añade relleno interior a la tarjeta */
+  padding: 1rem;
+  /* Separa la tarjeta de la siguiente en el eje vertical */
+  margin-block-end: 1rem;
+  /* Pinta el fondo de la tarjeta */
+  background-color: var(--bg-surface);
+  /* Añade un borde fino alrededor de la tarjeta */
+  border: 1px solid var(--border-subtle);
+  /* Redondea las esquinas de la tarjeta */
+  border-radius: var(--radius-lg);
+  /* Recorta el contenido que sobresalga de la tarjeta */
+  overflow: hidden;
+  /* Aplica la sombra base de elevación */
+  box-shadow: var(--shadow-sm);
 
-    button {
-        margin-bottom: 20px;
-    }
+  &:hover {
+    /* Aumenta la sombra al pasar el cursor */
+    box-shadow: var(--shadow-md);
+  }
+
+  .badge {
+    /* Saca el badge del flujo para colocarlo sobre la tarjeta */
+    position: absolute;
+    /* Lo separa 0.75rem desde el borde superior */
+    inset-block-start: 0.75rem;
+    /* Lo separa 0.75rem desde el borde inicial (izquierdo) */
+    inset-inline-start: 0.75rem;
+    /* Lo coloca por encima de la imagen de portada */
+    z-index: 1;
+  }
+
+  .card-title {
+    /* Aplica el color principal al título de la tarjeta */
+    color: var(--text-main);
+  }
+
+  .card-author {
+    /* Asigna tamaño pequeño en rem al autor */
+    font-size: var(--text-sm);
+    /* Aplica color apagado al autor */
+    color: var(--text-muted);
+  }
+
+  .card-price {
+    /* Pone en negrita el precio de la tarjeta */
+    font-weight: 700;
+    /* Colorea el precio con el color de marca */
+    color: var(--brand);
+  }
+}
+
+h2 + .card {
+  /* Colorea el borde de la primera tarjeta situada justo tras un h2 */
+  border-color: var(--brand);
+}
+
+article:has(.badge:not(:empty)) {
+  /* Colorea el borde del article si contiene un badge con texto */
+  border-color: var(--color-accent-oklch);
+}
+
+.card-cover {
+  /* Hace que la portada ocupe el ancho de su contenedor */
+  width: 100%;
+  /* Fija la proporción de aspecto 2 de ancho por 3 de alto */
+  aspect-ratio: 2 / 3;
+  /* Recorta la imagen para llenar el marco sin deformarla */
+  object-fit: cover;
+  /* Centra horizontalmente y prioriza la parte superior al recortar */
+  object-position: center top;
+  /* Redondea las esquinas de la portada */
+  border-radius: var(--radius-md);
+  /* Muestra un fondo neutro mientras carga la imagen */
+  background-color: var(--color-neutral-100);
+}
+
+.badge {
+  /* Permite dar padding y dimensiones en línea */
+  display: inline-block;
+  /* Añade relleno interior en forma de píldora */
+  padding: 0.25rem 0.75rem;
+  /* Asigna tamaño xs en rem */
+  font-size: var(--text-xs);
+  /* Redondea por completo los extremos */
+  border-radius: 9999px;
+  /* Aplica un degradado lineal diagonal como fondo */
+  background-image: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+  /* Colorea el texto del badge */
+  color: var(--bg-surface);
+
+  &:empty {
+    /* Oculta el badge si no tiene contenido en su interior */
+    display: none;
+  }
+}
+
+.badge--featured::before {
+  /* Crea el pseudoelemento antes del contenido del badge */
+  content: "";
+  /* Permite darle tamaño en línea */
+  display: inline-block;
+  /* Define el ancho del punto */
+  width: 0.45rem;
+  /* Define el alto del punto */
+  height: 0.45rem;
+  /* Separa el punto del texto que va a continuación */
+  margin-inline-end: 0.4rem;
+  /* Convierte la cajita en un círculo */
+  border-radius: 50%;
+  /* Usa el color actual del texto para el punto */
+  background-color: currentColor;
+}
+
+.book-cover-wrap {
+  /* Sirve de referencia para el badge en posición absoluta */
+  position: relative;
+  /* Ajusta el ancho del contenedor al de su contenido */
+  width: fit-content;
+
+  .badge {
+    /* Posiciona el badge sobre el contenedor de portada */
+    position: absolute;
+    /* Lo separa 0.75rem desde el borde superior */
+    inset-block-start: 0.75rem;
+    /* Lo separa 0.75rem desde el borde inicial */
+    inset-inline-start: 0.75rem;
+    /* Lo coloca por encima de la portada */
+    z-index: 1;
+  }
+}
+
+.book-detail .card-cover {
+  /* Fija el ancho de la portada en la vista de detalle */
+  width: 200px;
+}
+
+.book-author {
+  /* Asigna tamaño sm en rem al autor en detalle */
+  font-size: var(--text-sm);
+  /* Aplica color apagado al autor */
+  color: var(--text-muted);
+}
+
+.book-price {
+  /* Aplica la fuente display al precio en detalle */
+  font-family: var(--font-display);
+  /* Asigna tamaño xl en rem al precio */
+  font-size: var(--text-xl);
+  /* Pone en negrita el precio */
+  font-weight: 700;
+}
+
+.book-synopsis {
+  /* Limita el ancho máximo de lectura a 65 caracteres */
+  max-width: 65ch;
+}
+
+.book-synopsis p:first-of-type::first-letter {
+  /* Hace que el texto rodee la letra capitular por la derecha */
+  float: left;
+  /* Separa la capitular del texto que la sigue */
+  margin-inline-end: 0.5rem;
+  /* Aplica la fuente display a la capitular */
+  font-family: var(--font-display);
+  /* Agranda la primera letra */
+  font-size: 2.75rem;
+  /* Pone en negrita la capitular */
+  font-weight: 700;
+  /* Ajusta la altura de línea de la capitular */
+  line-height: 0.9;
+  /* Colorea la capitular con el color de marca */
+  color: var(--brand);
+}
+
+.drawer {
+  /* Fija el menú lateral respecto al viewport */
+  position: fixed;
+  /* Extiende el menú de arriba abajo */
+  inset-block: 0;
+  /* Pega el menú al borde inicial (izquierdo) */
+  inset-inline-start: 0;
+  /* Evita que se estire hasta el borde opuesto */
+  inset-inline-end: auto;
+  /* Elimina el margen automático por defecto de popover */
+  margin: 0;
+  /* Define el ancho adaptable hasta un máximo de 295 px */
+  width: min(75vw, 295px);
+  /* Hace que el menú ocupe toda la altura dinámica de pantalla */
+  height: 100dvh;
+  /* Añade relleno interior al menú */
+  padding: 1.5rem;
+  /* Pinta el fondo del menú lateral */
+  background-color: var(--bg-surface);
+  /* Aplica sombra pronunciada al panel */
+  box-shadow: var(--shadow-lg);
+
+  &::backdrop {
+    /* Oscurece el fondo detrás del menú abierto */
+    background-color: var(--bg-backdrop);
+  }
+}
+
+.modal {
+  /* Limita el ancho del modal a 90% del viewport o 350 px */
+  max-width: min(90vw, 350px);
+  /* Añade relleno interior al modal */
+  padding: 1.5rem;
+  /* Añade un borde fino alrededor del modal */
+  border: 1px solid var(--border-subtle);
+  /* Redondea las esquinas del modal */
+  border-radius: var(--radius-lg);
+  /* Pinta el fondo del modal */
+  background-color: var(--bg-surface);
+  /* Aplica el color principal al texto del modal */
+  color: var(--text-main);
+  /* Aplica sombra pronunciada al modal */
+  box-shadow: var(--shadow-lg);
 }

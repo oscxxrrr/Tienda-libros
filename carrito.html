@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Tienda - Carrito</title>
+  <title>La Trastienda · Mi cesta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -12,51 +12,63 @@
 <body>
   <header>
     <a href="index.html">La Trastienda</a>
-    <h1>Mi cesta · 2 artículos</h1>
   </header>
 
   <main>
+    <h1>Mi cesta · 2 artículos</h1>
+
     <section>
       <h2>Artículos seleccionados</h2>
       <article class="card">
-        <img src="img/portada1.webp" alt="Portada de La paciente silenciosa">
+        <img class="card-cover" src="img/portada1.webp" alt="Portada de La paciente silenciosa">
         <div>
-          <h3>La paciente silenciosa</h3>
-          <p>Alex Michaelides · Tapa dura</p>
-          <div>
-            <button type="button" aria-label="Disminuir cantidad de La paciente silenciosa">-</button>
+          <h3 class="card-title"><a href="detalle.html?id=paciente">La paciente silenciosa</a></h3>
+          <p class="card-author">Alex Michaelides · Tapa dura</p>
+          <div class="quantity-controls">
+            <button type="button" aria-label="Quitar un ejemplar de La paciente silenciosa">−</button>
             <span>1</span>
-            <button type="button" aria-label="Aumentar cantidad de La paciente silenciosa">+</button>
+            <button type="button" aria-label="Añadir un ejemplar de La paciente silenciosa">+</button>
           </div>
-          <p>19,90 €</p>
+          <p class="card-price">19,90 €</p>
         </div>
       </article>
 
       <article class="card">
-        <img src="img/portada2.jpg" alt="Portada de El silencio de la ciudad blanca">
+        <img class="card-cover" src="img/portada2.jpg" alt="Portada de El silencio de la ciudad blanca">
         <div>
-          <h3>El silencio de la ciudad blanca</h3>
-          <p>Eva García Sáenz de Urturi · Ebook</p>
-          <div>
-            <button type="button" aria-label="Disminuir cantidad de El silencio de la ciudad blanca">-</button>
+          <h3 class="card-title"><a href="detalle.html?id=silencio-novedad">El silencio de la ciudad blanca</a></h3>
+          <p class="card-author">Eva García Sáenz de Urturi · Ebook</p>
+          <div class="quantity-controls">
+            <button type="button" aria-label="Quitar un ejemplar de El silencio de la ciudad blanca">−</button>
             <span>1</span>
-            <button type="button" aria-label="Aumentar cantidad de El silencio de la ciudad blanca">+</button>
+            <button type="button" aria-label="Añadir un ejemplar de El silencio de la ciudad blanca">+</button>
           </div>
-          <p>9,99 €</p>
+          <p class="card-price">9,99 €</p>
         </div>
       </article>
     </section>
 
-    <section id="resumen">
+    <section class="cart-summary">
       <h2>Resumen</h2>
-      <p>Subtotal <span>29,89 €</span></p>
-      <p>Envío <span>Gratis</span></p>
-      <p>Total <span>29,89 €</span></p>
-      <button id="tramitar-pedido" type="button">Tramitar pedido</button>
+      <dl class="summary-list">
+        <div class="summary-row">
+          <dt>Subtotal</dt>
+          <dd>29,89 €</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Envío</dt>
+          <dd>Gratis</dd>
+        </div>
+        <div class="summary-row summary-total">
+          <dt>Total</dt>
+          <dd>29,89 €</dd>
+        </div>
+      </dl>
+      <button class="btn-primary" type="button">Tramitar pedido</button>
     </section>
   </main>
 
-  <nav id="navegacion" aria-label="Secciones de la app">
+  <nav aria-label="Secciones de la app">
     <ul>
       <li><a href="index.html">Inicio</a></li>
       <li><a href="explorar.html">Explorar</a></li>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Trastienda · Detalle del libro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="book-detail">
+  <header>
+    <a href="index.html" aria-label="Volver al inicio">
+      <span aria-hidden="true">←</span>
+      Volver
+    </a>
+  </header>
+
+  <!-- En 04_Detalle_Libro no lleva barra inferior fija (S9 / Práctica 1) -->
+  <main>
+    <h1 id="book-title">El silencio de la ciudad blanca</h1>
+
+    <div class="book-cover-wrap">
+      <span class="badge badge--featured">Más vendido</span>
+      <img id="book-cover" class="card-cover" src="img/portada9.jpg" alt="Portada de El silencio de la ciudad blanca">
+    </div>
+
+    <p id="book-author" class="book-author">Eva García Sáenz de Urturi</p>
+
+    <!-- Metadatos separados con pseudoelemento ::before accesible (S9) -->
+    <ul class="book-meta">
+      <li>4,8 ★</li>
+      <li>Thriller</li>
+      <li>Español</li>
+    </ul>
+
+    <p id="book-price" class="book-price">20,90 €</p>
+    <button class="btn-primary" type="button" commandfor="modal-cesta" command="show-modal">
+      Añadir a la cesta
+    </button>
+
+    <section class="book-synopsis">
+      <h2>Sinopsis</h2>
+      <p>Una macabra serie de crímenes sacude Vitoria en una trama intensa de secretos familiares, investigación policial y una carrera contrarreloj por descubrir al asesino.</p>
+    </section>
+
+    <section>
+      <h2>Ficha técnica</h2>
+      <ul class="book-specs">
+        <li>ISBN: 9788408163585</li>
+        <li>Páginas: 496</li>
+        <li>Editorial: Editorial Planeta</li>
+        <li>Encuadernación: Tapa blanda</li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <div class="modal-actions">
+      <a class="btn-primary" href="carrito.html">Ir a la cesta</a>
+      <form method="dialog">
+        <button class="btn-secondary" type="submit">Seguir comprando</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const libros = {
+      paciente: { title: "La paciente silenciosa", author: "Alex Michaelides", price: "19,90 €", image: "img/portada1.webp" },
+      "silencio-novedad": { title: "El silencio de la ciudad blanca", author: "Eva García Sáenz de Urturi", price: "20,90 €", image: "img/portada2.jpg" },
+      "silencio-recomendado": { title: "El silencio de la ciudad blanca", author: "Eva García Sáenz de Urturi", price: "20,90 €", image: "img/portada9.jpg" },
+      "reina-novedad": { title: "Reina Roja", author: "Juan Gómez-Jurado", price: "18,90 €", image: "img/portada3.jpg" },
+      "reina-recomendada": { title: "Reina Roja", author: "Juan Gómez-Jurado", price: "18,90 €", image: "img/portada3.jpg" },
+      cordura: { title: "El día que se perdió la cordura", author: "Javier Castillo", price: "19,50 €", image: "img/portada4.jpg" },
+      habitos: { title: "Hábitos atómicos", author: "James Clear", price: "17,50 €", image: "img/portada5.jpg" },
+      elantris: { title: "Elantris", author: "Brandon Sanderson", price: "22,90 €", image: "img/portada6.jpg" },
+      imperio: { title: "El imperio final", author: "Brandon Sanderson", price: "25,00 €", image: "img/portada7.jpg" },
+      "sapiens-novedad": { title: "Sapiens. De animales a dioses", author: "Yuval Noah Harari", price: "21,90 €", image: "img/portada8.jpg" },
+      "sapiens-recomendado": { title: "Sapiens. De animales a dioses", author: "Yuval Noah Harari", price: "21,90 €", image: "img/portada8.jpg" }
+    };
+
+    const id = new URLSearchParams(window.location.search).get("id");
+    const libro = libros[id] || libros["silencio-recomendado"];
+
+    document.getElementById("book-title").textContent = libro.title;
+    document.getElementById("book-author").textContent = libro.author;
+    document.getElementById("book-price").textContent = libro.price;
+    document.title = `La Trastienda · ${libro.title}`;
+
+    const portada = document.getElementById("book-cover");
+    portada.src = libro.image;
+    portada.alt = `Portada de ${libro.title}`;
+  </script>
+</body>
+
+</html>
