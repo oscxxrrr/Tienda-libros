@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La Trastienda · El silencio de la ciudad blanca</title>
+  <!-- Carga de fuentes: conecta antes con Google Fonts y define tipografías alternativas. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -22,6 +23,7 @@
   <main>
     <h1>El silencio de la ciudad blanca</h1>
 
+    <!-- Componentes reutilizables: comparte los estilos de badge y portada con las tarjetas. -->
     <div class="book-cover-wrap">
       <span class="badge badge--featured">Más vendido</span>
       <img class="card-cover" src="img/portada9.jpg" alt="Portada de El silencio de la ciudad blanca">
@@ -36,17 +38,20 @@
     </ul>
 
     <p class="book-price">20,90 €</p>
+    <!-- Modal: el botón abre el dialog nativo de confirmación. -->
     <button class="btn-primary" type="button" commandfor="modal-cesta" command="show-modal">
       Añadir a la cesta
     </button>
 
     <section class="book-synopsis">
       <h2>Sinopsis</h2>
+      <!-- Sinopsis: ::first-letter destaca la inicial del primer párrafo. -->
       <p>Una macabra serie de crímenes sacude Vitoria en una trama intensa de secretos familiares, investigación policial y una carrera contrarreloj por descubrir al asesino.</p>
     </section>
 
     <section>
       <h2>Ficha técnica</h2>
+      <!-- Ficha técnica: ::marker personaliza el color de las viñetas. -->
       <ul class="book-specs">
         <li>ISBN: 9788408163585</li>
         <li>Páginas: 496</li>

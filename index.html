@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La Trastienda · Inicio</title>
+  <!-- Carga de fuentes: conecta antes con Google Fonts y define tipografías alternativas. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,14 +14,16 @@
 
 <body>
   <header>
+    <!-- Cabecera: muestra la marca y botones con nombres accesibles para sus iconos. -->
     <a href="index.html">La Trastienda</a>
     <button type="button" aria-label="Buscar">
+      <!-- Icono SVG: se oculta a lectores de pantalla y hereda el color del botón. -->
       <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="7"></circle>
         <path d="m20 20-4-4"></path>
       </svg>
     </button>
-    <!-- Conecta el botón hamburguesa con el menú lateral mediante popovertarget (S8) -->
+    <!-- Menú lateral: el botón abre el popover nativo asociado por popovertarget. -->
     <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
       <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <path d="M4 6h16M4 12h16M4 18h16"></path>
@@ -28,7 +31,7 @@
     </button>
   </header>
 
-  <!-- Menú lateral nativo (Overlay_Menu_Drawer) en la Top Layer (S8) -->
+  <!-- Menú lateral nativo: el drawer aparece sobre el contenido en la top layer. -->
   <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
     <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
       ✕
@@ -47,10 +50,11 @@
 
     <section id="novedades">
       <h2>Novedades</h2>
+      <!-- Tarjetas: la primera recibe el estilo del selector h2 + card. -->
       <article class="card">
         <span class="badge">Novedad</span>
-        <!-- El ::after del enlace cubre toda la tarjeta para abrir el detalle al pulsar en cualquier zona -->
         <h3 class="card-title"><a href="detalle.html?id=paciente">La paciente silenciosa</a></h3>
+        <!-- Portada: se adapta al contenedor sin desbordarse. -->
         <img class="card-cover" src="img/portada1.webp" alt="Portada de La paciente silenciosa">
         <p class="card-author">Alex Michaelides</p>
         <p class="card-price">19,90 €</p>
@@ -114,11 +118,12 @@
         <img class="card-cover" src="img/portada9.jpg" alt="Portada de El silencio de la ciudad blanca">
         <p class="card-author">Eva García Sáenz de Urturi</p>
         <p class="card-price">20,90 €</p>
+        <!-- Modal: el botón abre el dialog nativo, que ofrece cierre sin JavaScript. -->
         <button class="btn-primary" type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card">
-        <!-- Badge vacío: oculto con .badge:empty -->
+        <!-- Badge vacío: CSS lo oculta mientras no tenga contenido. -->
         <span class="badge"></span>
         <h3 class="card-title"><a href="detalle.html?id=sapiens-recomendado">Sapiens. De animales a dioses</a></h3>
         <img class="card-cover" src="img/portada8.jpg" alt="Portada de Sapiens">
@@ -137,6 +142,7 @@
     </section>
   </main>
 
+  <!-- Navegación inferior: aria-current identifica y resalta la página actual. -->
   <nav aria-label="Secciones de la app">
     <ul>
       <li><a href="index.html" aria-current="page">Inicio</a></li>
@@ -146,7 +152,7 @@
     </ul>
   </nav>
 
-  <!-- Ventana modal nativa con <dialog> y cierre mediante form method="dialog" (S8) -->
+  <!-- Ventana modal nativa: form method="dialog" permite cerrar sin JavaScript. -->
   <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
     <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
     <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
